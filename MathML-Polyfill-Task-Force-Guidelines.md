@@ -22,16 +22,16 @@ and attach a shadow DOM to that div. Using a shadow DOM for a complex element po
 * `maligngroup/malignmark` -- [#181](https://github.com/mathml-refresh/mathml/issues/181). Very hard to do. Might deprecate from full, so probably nothing to do unless we replace them with something else.
 * `mo@accent` -- [#210](https://github.com/mathml-refresh/mathml/issues/210). The `accent` property is given in the operator dictionary and can be specified directly on mo. If core doesn't pick this out of the operator dictionary, virtually all existing MathML that uses this (which is probably a majority of munder/mover usages) will break. To write a polyfill, we would need to look at every mo that is part of a munder/mover/munderover element and see if it has the accent attr, and if not, if its content is a single character that has the accent property in the operator dictionary. If so, then set the accent/accentunder on the parent munder/mover/munderover element.
 
-### labeled as needing polyfills but I don't see why
+### Labeled as needing polyfills but I don't see why
 * [Clarify MathML integration points #101 ](https://github.com/mathml-refresh/mathml/issues/101)
 
-### not labeled as needing a polyfill but writing one is likely to be popular
-#### line breaking/indentation
+### Not labeled as needing a polyfill but likely to be desired by users
+#### Line breaking/indentation
 `mo` has a set of attributes used for linebreaking and also a set that is used for indentation following the linebreak. None of these are in core.
 
-One of the linebreaking attributes is `linebreak` and has values `"auto" | "newline" | "nobreak" | "goodbreak" | "badbreak"`. `newline` forces a linebreak. For legacy reasons, `mspace` also allows `linebreak`.
-
-[A reasonable linebreaking algorithm is given in the full spec](https://mathml-refresh.github.io/mathml/#presm_lbalgorithm). It is based on breaking before or after `mo` (based on an attr value).
+One of the linebreaking attributes is `linebreak` and has values `"auto" | "newline" | "nobreak" | "goodbreak" | "badbreak"`. For legacy reasons, `mspace` also allows `linebreak`.
+`newline` forces a linebreak; this is an obvious starting point for getting linebreaking to work. The indentation after the linebreak is important; that is controlled by a number of `mo` indent attrs. 
+[A reasonable linebreaking algorithm is given in the full spec](https://mathml-refresh.github.io/mathml/#presm_lbalgorithm). It is based on breaking before or after `mo` (based on the value of the `linebreakstyle` attr).
 It requires knowing:
 1. the block width,
 2. the amount of the line that is used up to the point of the `mo`,
