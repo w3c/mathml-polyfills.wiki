@@ -1,6 +1,12 @@
 Note: this is meant to be an evolving wiki page that starts with examples, moves on to possible strategies for the polyfills, and ends up with strategy/guidelines for how the polyfills should be written and work together. The focus is on polyfill writers, with a separate page eventually for those who (might) want to use the MathML polyfills.
 
 Note: some discussion on polyfills are [in this issue](https://github.com/mathml-refresh/mathml/issues/188).
+# Lessons Learned from Polyfills
+* many polyfills are rewrites of the MathML -- if they target only core MathML, they only need to be run once.
+* some polyfills require measuring. If these change the size (some don't), they may require other polyfills that measure need to be rerun
+* there is _not_ a way to do these without changing the DOM
+* there is _not_ a good way to find the height/depth of a MathML element
+
 
 # MathML polyfills that transform MathML to MathML
 Items marked with "✓" have been implemented
