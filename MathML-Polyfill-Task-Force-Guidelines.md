@@ -1,6 +1,10 @@
 Note: this is meant to be an evolving wiki page that starts with examples, moves on to possible strategies for the polyfills, and ends up with strategy/guidelines for how the polyfills should be written and work together. The focus is on polyfill writers, with a separate page eventually for those who (might) want to use the MathML polyfills.
 
 Note: some discussion on polyfills are [in this issue](https://github.com/mathml-refresh/mathml/issues/188).
+
+# Work to do
+* Need to figure out what to do for automated testing of polyfills
+
 # Lessons Learned from Polyfills
 * many polyfills are rewrites of the MathML -- if they target only core MathML, they only need to be run once.
 * some polyfills require measuring. If these change the size (some don't), they may require other polyfills that measure need to be rerun
