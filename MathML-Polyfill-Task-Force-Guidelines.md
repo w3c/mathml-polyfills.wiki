@@ -43,7 +43,7 @@ The remaining polyfills *may* be a bit different than the above ones:
 * ✓[small] `munderover/munder/mover@align` -- the 'left' and 'right' values are not supported in core. [30](https://github.com/mathml-refresh/mathml/issues/30). This is basically the same as `mfrac@numalign/denomalign`.
 
 
-#### Line breaking/indentation -- requires measuring MathML and access to full DOM (for alignment)
+#### ✓Line breaking/indentation -- requires measuring MathML and access to full DOM (for alignment)
 `mo` has a set of attributes used for linebreaking and also a set that is used for indentation following the linebreak. None of these are in core.
 
 One of the linebreaking attributes is `linebreak` and has values `"auto" | "newline" | "nobreak" | "goodbreak" | "badbreak"`. For legacy reasons, `mspace` also allows `linebreak`.
