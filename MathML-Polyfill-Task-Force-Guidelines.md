@@ -10,6 +10,11 @@ Note: some discussion on polyfills are [in this issue](https://github.com/mathml
 * some polyfills require measuring. If these change the size (some don't), they may require other polyfills that measure need to be rerun
 * there is _not_ a way to do these without changing the DOM
 * there is _not_ a good way to find the height/depth of a MathML element
+* using Shadow DOM can be helpful for presenting a clean light DOM, but there are issues:
+  * cloning nodes into the shadow DOM -- shadow roots aren't cloned, so display has problems
+  * CSS used to display elements is blocked -- it needs to be copied into the shadow DOM.
+  
+  These are solvable, but require workarounds and knowledge to use special functions when creating shadow roots and cloning nodes.
 
 
 # MathML polyfills that transform MathML to MathML
